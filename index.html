@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sweet Corner • حلويات عصرية</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Rubik", sans-serif;
+      }
+      body {
+        background: linear-gradient(135deg, #fdf6ed 0%, #f8ede0 100%);
+        min-height: 100vh;
+        padding: 20px;
+        transition: background 0.6s ease;
+      }
+      body.eastern-bg {
+        background: linear-gradient(135deg, #f8ede0 0%, #f5e1d0 100%);
+      }
+      body.western-bg {
+        background: linear-gradient(135deg, #f0f0f8 0%, #e8e4f0 100%);
+      }
+      header {
+        text-align: center;
+        padding: 30px 15px 20px;
+      }
+      header h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #c9972b, #b8860b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 1px;
+        font-family: "Playwrite GB S", cursive;
+        font-optical-sizing: auto;
+        font-style: normal;
+      }
+      header p {
+        color: #7a5f4a;
+        font-size: 1.05rem;
+        margin-top: 8px;
+        font-weight: 400;
+      }
+      .search-box {
+        width: 100%;
+        max-width: 420px;
+        margin: 25px auto;
+        padding: 14px 22px;
+        border: none;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        font-size: 1rem;
+        outline: none;
+        display: block;
+        transition: 0.3s;
+        color: #3d2c1e;
+      }
+      .search-box:focus {
+        box-shadow: 0 8px 28px rgba(184, 134, 11, 0.2);
+        background: white;
+      }
+      .search-box::placeholder {
+        color: #b0987a;
+      }
+      .tabs {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 25px 0 15px;
+        flex-wrap: wrap;
+      }
+      .tab-btn {
+        padding: 12px 32px;
+        border: none;
+        border-radius: 40px;
+        background: white;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: 0.4s;
+        color: #6b4f3a;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        letter-spacing: 0.3px;
+      }
+      .tab-btn.active {
+        background: linear-gradient(135deg, #c9972b, #b8860b);
+        color: white;
+        box-shadow: 0 6px 18px rgba(184, 134, 11, 0.35);
+        transform: scale(1.02);
+      }
+      .tab-btn:hover:not(.active) {
+        background: #f5ede4;
+        transform: translateY(-2px);
+      }
+      .counter {
+        text-align: center;
+        color: #b0987a;
+        font-size: 0.9rem;
+        margin: 10px 0 20px;
+        letter-spacing: 0.3px;
+        transition: 0.3s;
+      }
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 28px;
+        max-width: 960px;
+        margin: 0 auto 40px;
+      }
+      .product-card {
+        background: white;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+        transition: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.5s forwards;
+      }
+      .product-card:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .product-card:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      .product-card:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .product-card:nth-child(5) {
+        animation-delay: 0.2s;
+      }
+      .product-card:nth-child(6) {
+        animation-delay: 0.25s;
+      }
+      .product-card:nth-child(7) {
+        animation-delay: 0.3s;
+      }
+      .product-card:nth-child(8) {
+        animation-delay: 0.35s;
+      }
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .product-card:hover {
+        transform: translateY(-8px) scale(1.01);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      }
+      .product-card .img-wrap {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+        background: #f3ede6;
+      }
+      .product-card .img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.6s ease;
+      }
+      .product-card:hover .img-wrap img {
+        transform: scale(1.08);
+      }
+      .product-card .content {
+        padding: 18px 18px 22px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .product-card h3 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: #3d2c1e;
+        margin-bottom: 6px;
+      }
+      .product-card .desc {
+        font-size: 0.85rem;
+        color: #9b8572;
+        line-height: 1.5;
+        margin-bottom: 14px;
+        flex: 1;
+      }
+      .product-card .price {
+        display: inline-block;
+        padding: 8px 18px;
+        background: linear-gradient(135deg, #f5ebe0, #e8d8c8);
+        border-radius: 40px;
+        font-weight: 700;
+        color: #b8860b;
+        font-size: 0.95rem;
+        align-self: flex-start;
+        letter-spacing: 0.5px;
+      }
+      .no-results {
+        text-align: center;
+        padding: 50px 20px;
+        color: #b0987a;
+        font-size: 1.3rem;
+        display: none;
+        grid-column: 1/-1;
+      }
+      .msg-toast {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #b8860b;
+        color: white;
+        padding: 14px 28px;
+        border-radius: 50px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        font-size: 1rem;
+        font-weight: 500;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.5s;
+        pointer-events: none;
+        z-index: 999;
+      }
+      .msg-toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Sweet Corner</h1>
+      <p>تذوق أجمل الحلويات الشرقية والغربية</p>
+    </header>
+
+    <input
+      type="text"
+      id="searchInput"
+      class="search-box"
+      placeholder="🔍 ابحث عن حلوى..."
+    />
+
+    <div class="tabs">
+      <button class="tab-btn active" data-category="all">الكل</button>
+      <button class="tab-btn" data-category="eastern">شرقي</button>
+      <button class="tab-btn" data-category="western">غربي</button>
+    </div>
+
+    <div class="counter" id="counter"></div>
+
+    <div class="products" id="productsContainer"></div>
+    <div class="no-results" id="noResults">لا توجد نتائج 😔</div>
+
+    <div class="msg-toast" id="toast"></div>
+
+    <script>
+      // قائمة المنتجات (صور حقيقية)
+      const products = [
+        {
+          name: "كنافة بالقشطة",
+          category: "eastern",
+          img: "https://tse3.mm.bing.net/th/id/OIP.UMqy590YEKgNAKWdjVXqfQHaGi?rs=1&pid=ImgDetMain&o=7&rm=3",
+          desc: "كنافة ناعمة محشوة بالقشطة البلدي",
+          price: "35 جنية",
+        },
+        {
+          name: "بقلاوة مكسرات",
+          category: "eastern",
+          img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&h=300&fit=crop",
+          desc: "بقلاوة هشة بخليط الفستق والجوز",
+          price: "45 جنية",
+        },
+        {
+          name: "أم علي",
+          category: "eastern",
+          img: "https://tse1.mm.bing.net/th/id/OIP.2IC1f5dQgJQeisKcaYaC3AHaEF?rs=1&pid=ImgDetMain&o=7&rm=3",
+          desc: "",
+          price: "30 جنية",
+        },
+        {
+          name: "لقمة القاضي",
+          category: "eastern",
+          img: "https://images.unsplash.com/photo-1612201142855-7873bc1661b4?w=400&h=300&fit=crop",
+          desc: "لقم مقلية ذهبية مغموسة بالعسل",
+          price: "25 جنية",
+        },
+        {
+          name: "تشيز كيك توت",
+          category: "western",
+          img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=300&fit=crop",
+          desc: "تشيز كيك كريمي بطبقة التوت",
+          price: "40 جنية",
+        },
+        {
+          name: "تيراميسو",
+          category: "western",
+          img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&h=300&fit=crop",
+          desc: "حلوى إيطالية بالقهوة والمسكربون",
+          price: "45 جنية",
+        },
+        {
+          name: "ماكارون متنوع",
+          category: "western",
+          img: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=400&h=300&fit=crop",
+          desc: "بسكويت فرنسي بألوان ونكهات",
+          price: "50 جنية",
+        },
+        {
+          name: "براوني شوكولاتة",
+          category: "western",
+          img: "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=400&h=300&fit=crop",
+          desc: "براوني غني بالشوكولاتة الداكنة",
+          price: "35 جنية",
+        },
+      ];
+
+      const container = document.getElementById("productsContainer");
+      const searchInput = document.getElementById("searchInput");
+      const noResults = document.getElementById("noResults");
+      const counter = document.getElementById("counter");
+      const toast = document.getElementById("toast");
+      let currentCategory = "all";
+
+      // دالة عرض رسالة toast
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1800);
+      }
+
+      // دالة تغيير خلفية البادي
+      function setBodyBg(category) {
+        document.body.classList.remove("eastern-bg", "western-bg");
+        if (category === "eastern") document.body.classList.add("eastern-bg");
+        else if (category === "western")
+          document.body.classList.add("western-bg");
+      }
+
+      function renderProducts() {
+        const query = searchInput.value.trim().toLowerCase();
+        let filtered = products.filter((p) => {
+          const matchCategory =
+            currentCategory === "all" || p.category === currentCategory;
+          const matchName = p.name.includes(query) || p.desc.includes(query);
+          return matchCategory && matchName;
+        });
+
+        // تحديث العداد
+        counter.textContent = `عرض ${filtered.length} من ${products.length} حلويات`;
+
+        if (filtered.length === 0) {
+          noResults.style.display = "block";
+          container.innerHTML = "";
+          return;
+        }
+        noResults.style.display = "none";
+
+        // إعادة تعيين الأنيميشن بحذف البطاقات وإعادة إضافتها
+        container.innerHTML = "";
+        requestAnimationFrame(() => {
+          container.innerHTML = filtered
+            .map(
+              (p, i) => `
+          <div class="product-card" style="animation-delay:${i * 0.05}s">
+            <div class="img-wrap">
+              <img src="${p.img}" alt="${p.name}" loading="lazy">
+            </div>
+            <div class="content">
+              <h3>${p.name}</h3>
+              <div class="desc">${p.desc}</div>
+              <div class="price">${p.price}</div>
+            </div>
+          </div>
+        `,
+            )
+            .join("");
+        });
+      }
+
+      // أحداث التبويبات
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((b) => b.classList.remove("active"));
+          this.classList.add("active");
+          currentCategory = this.dataset.category;
+          setBodyBg(currentCategory);
+          renderProducts();
+          // رسالة ترحيبية
+          const catName =
+            currentCategory === "all"
+              ? "جميع الحلويات"
+              : currentCategory === "eastern"
+                ? "الحلويات الشرقية"
+                : "الحلويات الغربية";
+          showToast(`🍬 ${catName}`);
+        });
+      });
+
+      // حدث البحث
+      searchInput.addEventListener("input", renderProducts);
+
+      // العرض الأولي
+      setBodyBg("all");
+      renderProducts();
+      showToast("🍰 أهلاً بك في Sweet Corner");
+    </script>
+  </body>
+</html>
